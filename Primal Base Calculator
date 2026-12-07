@@ -1,0 +1,350 @@
+import math 
+ 
+ 
+def is_prime(num): 
+   if num < 2: 
+       return False 
+   if num in (2, 3): 
+       return True 
+   if num % 2 == 0 or num % 3 == 0: 
+       return False 
+   max_divisor = int(math.sqrt(num)) + 1 
+   for d in range(5, max_divisor, 6): 
+       if num % d == 0 or num % (d + 2) == 0: 
+           return False 
+   return True 
+ 
+ 
+def find_prime_order(num): 
+   prime_count = 0 
+   order = 0 
+   for i in range(2, num + 1): 
+       if is_prime(i): 
+           prime_count += 1 
+           if i == num: 
+               order = prime_count 
+   return order 
+ 
+ 
+def prime_factors(n): 
+   factors = [] 
+   divisor = 2 
+   while n > 1: 
+       while n % divisor == 0: 
+           factors.append(divisor) 
+           n //= divisor 
+       divisor += 1 
+       if divisor * divisor > n and n > 1: 
+           factors.append(n) 
+           break 
+   return factors 
+ 
+ 
+def digit_root(n): 
+   while n >= 10: 
+       n = sum(int(digit) for digit in str(n)) 
+   return n 
+ 
+ 
+def calculate_double_root(n): 
+   initial_sum = sum(int(digit) for digit in str(n)) 
+   if 10 <= initial_sum <= 99: 
+       return initial_sum 
+   return False 
+ 
+ 
+def decimal_to_quaternary(n): 
+   if n == 0: 
+       return '0' 
+   quaternary = '' 
+   while n: 
+       quaternary = str(n % 4) + quaternary 
+       n //= 4 
+   return quaternary 
+ 
+ 
+def decimal_to_trinary(n): 
+   base_5 = "01234" 
+   trinary_value = n // 3 
+   trinary = '' 
+   while trinary_value: 
+       trinary = base_5[trinary_value % 5] + trinary 
+       trinary_value //= 5 
+   return trinary if trinary else '0' 
+ 
+ 
+def decimal_to_binary(n): 
+   return bin(n)[2:] 
+ 
+ 
+def decimal_to_sevenary(n): 
+   base_7 = "0123456" 
+   sevenary_value = n // 7 
+   sevenary = '' 
+   while sevenary_value: 
+       sevenary = base_7[sevenary_value % 7] + sevenary 
+       sevenary_value //= 7 
+   return sevenary if sevenary else '0' 
+ 
+ 
+def decimal_to_elevenary(n): 
+   if n == 0: 
+       return '0' 
+   base_11 = "0123456789X" 
+   elevenary_value = n // 5 
+   elevenary = '' 
+   while elevenary_value: 
+       elevenary = base_11[elevenary_value % 11] + elevenary 
+       elevenary_value //= 11 
+   return elevenary if elevenary else '0' 
+ 
+ 
+def decimal_to_primary(n): 
+   base_13 = "0123456789XYZ" 
+   def to_base_13(n): 
+       if n < 13: 
+           return base_13[n] 
+       else: 
+           return to_base_13(n // 13) + base_13[n % 13] 
+   primary_value = n // 17 
+   return to_base_13(primary_value) 
+ 
+ 
+def decimal_to_senary(n): 
+   if n == 0: 
+       return '0' 
+   senary = '' 
+   while n: 
+       senary = str(n % 6) + senary 
+       n //= 6 
+   return senary 
+ 
+ 
+def decimal_to_octal(n): 
+   if n == 0: 
+       return '0' 
+   octal = '' 
+   while n: 
+       octal = str(n % 8) + octal 
+       n //= 8 
+   return octal 
+ 
+ 
+def decimal_to_hexadecimal(n): 
+   if n == 0: 
+       return '0' 
+   hex_chars = '0123456789iKGDNP' 
+   hexadecimal = '' 
+   while n: 
+       hexadecimal = hex_chars[n % 16] + hexadecimal 
+       n //= 16 
+   return hexadecimal 
+ 
+ 
+def decimal_to_twonary(n): 
+   if n == 0: 
+       return '0' 
+   # Divide the decimal number by 2 
+   twonary_value = n // 2 
+   twonary = '' 
+   # Convert to base 3 
+   while twonary_value: 
+       twonary = str(twonary_value % 3) + twonary 
+       twonary_value //= 3 
+   return twonary if twonary else '0' 
+ 
+ 
+def check_triovular_sequence(n): 
+   term = 0 
+   i = 0 
+   order = 0 
+   while term < n: 
+       term += i 
+       i += 1 
+       order += 1 
+   return (term == n, order if term == n else None) 
+ 
+ 
+def check_trilateral_sequence(n): 
+   term = 2  # Start at 2 
+   i = 2  # Next add 3, 4, 5, etc. 
+   order = 1  # Start order at 1 (because first term is 2) 
+   while term < n: 
+       i += 1 
+       term += i 
+       order += 1 
+   return (term == n, order if term == n else None) 
+ 
+ 
+def check_triundular_sequence(n): 
+   term = 3  # Start at 3 
+   i = 3  # Next add 4, 5, 6, etc. 
+   order = 1  # Start order at 1 (because first term is 3) 
+   while term < n: 
+       i += 1 
+       term += i 
+       order += 1 
+   return (term == n, order if term == n else None) 
+ 
+ 
+def breakdown_number(n): 
+   dr = digit_root(n) 
+   sr = calculate_double_root(n) 
+   primary_value = decimal_to_primary(n) 
+ 
+ 
+   prime = is_prime(n) 
+   prime_order = find_prime_order(n) 
+   prime_factors_list = prime_factors(n) 
+ 
+ 
+   triovular_check, triovular_order = check_triovular_sequence(n) 
+   trilateral_check, trilateral_order = check_trilateral_sequence(n) 
+   triundular_check, triundular_order = check_triundular_sequence(n) 
+ 
+ 
+   breakdown = { 
+       'Decimal': n, 
+       'Binary': decimal_to_binary(n), 
+       'Quaternary': decimal_to_quaternary(n), 
+       'Twonary (Base 3)': decimal_to_twonary(n), 
+       'Trinary': decimal_to_trinary(n), 
+       'Senary (Base 6)': decimal_to_senary(n), 
+       '7nary': decimal_to_sevenary(n), 
+       'Octal (Base 8)': decimal_to_octal(n), 
+       'Elementary': decimal_to_elevenary(n), 
+       'Hex (iKGDNP)': decimal_to_hexadecimal(n), 
+       'Primary (Sub-Decimal)': primary_value, 
+       'Digital Root': dr, 
+       'Double Root': sr, 
+       'Prime': prime, 
+       'Prime Order': prime_order, 
+       'Prime Factors': prime_factors_list, 
+       'In Triovular Sequence': triovular_check, 
+       'Triovular Order': triovular_order, 
+       'In Trilateral Sequence': trilateral_check, 
+       'Trilateral Order': trilateral_order, 
+       'In Triundular Sequence': triundular_check, 
+       'Triundular Order': triundular_order 
+   } 
+   return breakdown 
+ 
+ 
+def number_from_trinary(trinary): 
+   base_5 = "01234" 
+   return sum(base_5.index(digit) * (5 ** idx) for idx, digit in enumerate(reversed(trinary))) * 3 
+ 
+ 
+def number_from_sevenary(sevenary): 
+   return sum(int(digit) * 7 ** idx for idx, digit in enumerate(reversed(sevenary))) * 7 
+ 
+ 
+def number_from_elevenary(elevenary): 
+   if elevenary == '-1': 
+       return 0 
+   base_11 = "0123456789X" 
+   return sum(base_11.index(digit) * 11 ** idx for idx, digit in enumerate(reversed(elevenary))) * 5 
+ 
+ 
+def number_from_primary(primary): 
+   base_13 = "0123456789XYZ" 
+   return sum(base_13.index(digit) * 13 ** idx for idx, digit in enumerate(reversed(primary))) * 17 
+ 
+ 
+def calculate_base_start(base_value, range_length): 
+   return base_value - (base_value % range_length) 
+ 
+ 
+def print_breakdowns(breakdowns, row_lengths): 
+   index = 0 
+   for row_length in row_lengths: 
+       row_breakdowns = breakdowns[index:index + row_length] 
+       index += row_length 
+       for breakdown in row_breakdowns: 
+           print(f"\nBreakdown for {breakdown['Decimal']}:") 
+           for key, value in breakdown.items(): 
+               if key == 'Prime Factors': 
+                   print(f"{key}: {' * '.join(map(str, value))}") 
+               elif 'Order' in key and value is not None: 
+                   print(f"{key}: {value}") 
+               elif 'In' in key: 
+                   print(f"{key}: {'Yes' if value else 'No'}") 
+               else: 
+                   print(f"{key}: {value}") 
+           print("") 
+ 
+ 
+def lookup_number(): 
+   while True: 
+       try: 
+           option = input("Enter 's' for single number, or 'r' for number range: ").strip().lower() 
+           if option == 's': 
+               n = int(input("Enter a number between 1 and 485536: ")) 
+               if not (1 <= n <= 485536): 
+                   raise ValueError("Number must be between 1 and 485536.") 
+               result = breakdown_number(n) 
+               print(f"Breakdown for {n}:") 
+               for key, value in result.items(): 
+                   if key == 'Prime Factors': 
+                       print(f"{key}: {' * '.join(map(str, value))}") 
+                   elif 'Order' in key and value is not None: 
+                       print(f"{key}: {value}") 
+                   elif 'In' in key: 
+                       print(f"{key}: {'Yes' if value else 'No'}") 
+                   else: 
+                       print(f"{key}: {value}") 
+           elif option == 'r': 
+               system = input("Choose a system (trinary, sevenary, elevenary, primary): 
+").strip().lower() 
+               if system == 'trinary': 
+                   digits = input("Enter a trinary number (digits 0-4): ") 
+                   base_value = number_from_trinary(digits) 
+                   range_length = 3 
+                   row_lengths = [3] 
+               elif system == 'sevenary': 
+                   digits = input("Enter a sevenary number (digits 0-6): ") 
+                   base_value = number_from_sevenary(digits) 
+                   range_length = 7 
+                   row_lengths = [4, 3] 
+               elif system == 'elevenary': 
+                   digits = input("Enter an elevenary number (digits 0-9, X): ") 
+                   base_value = number_from_elevenary(digits) 
+                   range_length = 5 
+                   row_lengths = [3, 2] 
+               elif system == 'primary': 
+                   digits = input("Enter a primary number (digits 0-9, X, Y, Z): ") 
+                   base_value = number_from_primary(digits) 
+                   range_length = 17 
+                   row_lengths = [5, 4, 5, 3] 
+               else: 
+                   raise ValueError("Invalid system. Please enter trinary, sevenary, elevenary, or 
+primary.") 
+ 
+ 
+               start_value = calculate_base_start(base_value, range_length) 
+               breakdowns = [breakdown_number(i) for i in range(start_value, start_value + 
+range_length)] 
+               print_breakdowns(breakdowns, row_lengths) 
+ 
+ 
+           else: 
+               print("Invalid option. Please enter 's' or 'r'.") 
+               continue 
+ 
+ 
+       except ValueError as ve: 
+           print(f"Error: {ve}") 
+ 
+ 
+       another = input("\nDo you want to enter another number? (y/n): ").strip().lower() 
+       if another != 'y': 
+           break 
+ 
+ 
+       print("\n" + "-" * 40 + "\n")  # Adding space and a separator before the next loop iteration 
+ 
+ 
+ 
+ 
+lookup_number() 
+ 
