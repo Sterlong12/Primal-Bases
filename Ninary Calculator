@@ -1,0 +1,81 @@
+Ninary Root Code 
+ 
+import decimal  
+ 
+# Set precision to ensure at least 1000 digits 
+decimal.getcontext().prec = 1002   
+ 
+while True: 
+    # Ask user for root type 
+    root_type = input("Would you like to find the Square Root (S) or Cube Root (C)? 
+").strip().lower() 
+     
+    if root_type not in ["s", "c"]: 
+        print("Invalid choice! Please enter 'S' for Square Root or 'C' for Cube Root.\n") 
+        continue  # Restart loop 
+ 
+    num = input("Enter a number (or type 'exit' to quit): ") 
+ 
+    if num.lower() == "exit": 
+        print("Goodbye!") 
+        break 
+ 
+    try: 
+        num = decimal.Decimal(num) 
+        if num >= 0: 
+            # Compute the chosen root 
+            if root_type == "s": 
+                root_value = str(num.sqrt())  # Square root 
+            else: 
+                root_value = str(num**(decimal.Decimal(1)/3))  # Cube root 
+ 
+            root_digits = root_value.replace(".", "")[:1000]  # Remove decimal point, get first 1000 
+digits 
+             
+            sets = []  # Stores segmented parts 
+            current_set = ""  # Initialize current set 
+            inside_parentheses = False  # Tracks if we're within a "1" boundary 
+ 
+            # Iterate through each digit in the first 1000 digits 
+            for i, digit in enumerate(root_digits): 
+                if digit == "1": 
+                    if inside_parentheses: 
+                        current_set += "1" 
+                        sets.append(current_set)  # Close the set 
+                        current_set = ""  # Reset for next segment 
+                        inside_parentheses = False 
+                    else: 
+                        if current_set:   
+                            sets.append(current_set)  # Store previous non-"1" segment 
+                        current_set = "1"  # Start new segment with "1" 
+                        inside_parentheses = True 
+                else: 
+                    current_set += digit  # Add non-"1" digits to the current set 
+ 
+            # Add the last set if it exists 
+            if current_set: 
+                sets.append(current_set) 
+ 
+            # Print header with perfect alignment 
+            print(f"\n{'Set #':<5}{'Digits':<50}{'Digit #':>10}{'Digit Value':>15}{'Digit # 
+Sum':>15}{'Running Count':>20}") 
+            print("-" * 125) 
+ 
+            running_count = 0  # Initialize running sum 
+            digit_num_sum = 0  # Initialize digit # sum 
+ 
+            # Print numbered sets with perfect column alignment 
+            for i, s in enumerate(sets, start=1): 
+                digit_count = len(s)  # Count digits in set 
+                digit_sum = sum(int(d) for d in s)  # Sum digits in set 
+                digit_num_sum += digit_count  # Update Digit # Sum 
+                running_count += digit_sum  # Update running total 
+                
+print(f"{i:<5}{s:<50}{digit_count:>10}{digit_sum:>15}{digit_num_sum:>15}{running_count:>20}") 
+ 
+            print()  # Add a newline for readability 
+ 
+        else: 
+            print("Invalid input! Please enter a non-negative number.\n") 
+    except decimal.InvalidOperation: 
+        print("Invalid input! Please enter a valid number.\n")
