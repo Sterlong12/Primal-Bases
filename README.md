@@ -3,7 +3,7 @@ The Primal Base Ninary exists separately from the standard Number Base Logic. Th
 In a Nutshell, Ninary trades the standard Decimal for using 1 as a grouping symbols. Now instead of looking at an Irrational Number on the X axis, you can study it on the Y axis and see what makes it
 function. The Code Provided will allow you to look at the Square Root or Cube Root of any number, as well as showing how many Numbers make up each line, and the Sum of each line. I have been studying 
 this for 3-4 years however I don't have a typical Mathematics Background. My background is much more vested in the Pseudo-Scientifics of Astrology, Numerology, and Religious Systems and my findings 
-with this aim to prove them all. Moreover, I believe that this process that I discovered can solve any number of the Clay University Millennium Prizes and the Collatz Conjecture. My work and
+with this aim to prove them all. Moreover, I believe that this process that I discovered can solve any number of the Clay University Millennium (C.U.M.) Prizes and the Collatz Conjecture. My work and
 studies (which likely synthesized Quantum and Classical Mechanics) used Minimum Artificial Intelligence which was only to build my Codes. Which if you use, any number ending in 0 or 5 is actually one less
 with regards to it's Elementary Value. 
 
