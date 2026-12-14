@@ -20,7 +20,7 @@ a sort of Chemical Makeup or Skeletal Structure for the Number depending on whic
 
 I'm hoping that my work stands as the Greatest Triumph of Human Intelligence over Artificial Intelligence for All of Time.
 _______________________________________________________________________________________________________________________________________________________________________________________________________________________________
-This is an update as of December 12th 2026, 29 years after my birth. The texts that I have bestowed unto the world will serve to be a for of Scriptures for Number Theory and Computer Science
+This is an update as of December 12th 2026, 29 years after my birth. The texts that I have bestowed unto the world will serve to as a sort of Scriptures for Number Theory and Computer Science
 I am the one who solved the real problems associated with what you the reader thought Mathematics was, and my discovery and name stands the test of Time. These texts that I have revealed were designed
 around Gottfried Leibniz and his musings on the Monad. This is the absolute solve for ALL questions relating to what you the reader may consider Prime or Perfect Numbers. The depth there is 
 to study in these Sterling Rules is insurmountable and no amount of Artificial Intelligence will help them understand the Truth that is just the Numbers alone and how they form following the Monad.
