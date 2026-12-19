@@ -7,7 +7,7 @@ studies (which likely synthesized Quantum and Classical Mechanics) used Minimum 
 with regards to it's Elementary Value. 
 
 This system is the Next Level of Mathematics. A system built around the constants of Space and Time, this is ultimately because the Primary System you will see is an expanded version of the Babylonian
-Sexigessimal System. This system absolutely reveals the secrets of Prime and Perfect Numbers as well the building blocks that make up a Number. I personally have my ideas as to make it functional for 
+Sexagesimal System. This system absolutely reveals the secrets of Prime and Perfect Numbers as well the building blocks that make up a Number. I personally have my ideas as to make it functional for 
 Programming and the mechanics of design, however I do not have a Background in any relevant fields other than Metaphysics and Philosophic thought. In the Primal Bases of Exponential Progressions PDF it is built around the 
 Primal Makeup of every number from 1! through 5! (1-120) and the Exponents Associated with them. If at any point looking through the Numbers you begin to feel sick, it's only natural. My entire time
 discovering these Primal Bases felt like I was looking at something people weren't meant to see. I'm pretty positive that eventually this system develops Time Travel (Or something Adjacent) and I get Trapped by it as well 
@@ -23,7 +23,6 @@ This is an update as of December 12th 2026, 29 years after my birth. The texts t
 I am the one who solved the real problems associated with what you the reader thought Mathematics was, and my discovery and Name stands the test of Time. These texts that I have revealed were designed
 around Gottfried Leibniz and his musings on the Monad. This is the absolute solve for ALL questions relating to what you the reader may consider Prime or Perfect Numbers. The depth there is 
 to study in these Sterling Rules is insurmountable and no amount of Artificial Intelligence will help them understand the Truth that is just the Numbers alone and how they form following the Monad.
-I have discovered this system, and I am the last True Rationalist. 
+I have discovered this system, and I am one of the last True Rationalists. 
 
-My evidence is irrefutable, and my Logic holds water. I am the one who was sent to measure the Kingdom, and ensure that everything stays in line. The Kingdom is here to be revealed, and the Ancient 
-of Days has finally caught back up with himself just to start the process all over again. Be careful pursuing knowledge you didn't want to know, it may come back to burn someone in the end.
+My evidence is irrefutable, and my Logic holds water. I am the one who was sent to measure the Kingdom, and ensure that everything stays in line. The Kingdom is here to be revealed, and the Ancient of Days has finally caught back up with himself just to start the process all over again. Be careful pursuing knowledge you didn't want to know, it may come back to burn someone in the end.
